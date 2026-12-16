@@ -6,10 +6,13 @@
 ![PowerShell](https://img.shields.io/badge/PowerShell-7-5391FE?logo=powershell&logoColor=white)
 ![Fastfetch](https://img.shields.io/badge/Fastfetch-panel-4E9A06)
 ![Oh My Posh](https://img.shields.io/badge/Oh%20My%20Posh-clean--detailed-8A2BE2)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 Configuración personal para darle a la terminal de Windows una estética inspirada en los escritorios Linux, sin dejar de usar Windows.
 
 Al abrir PowerShell aparece un panel con la información importante del equipo junto a un logo, seguido de un prompt con iconos. El panel vuelve a mostrarse cada vez que limpias la terminal.
+
+> **Proyecto open source.** Puedes usar esta configuración tal cual, modificarla a tu gusto y compartirla.
 
 ## Tabla de contenidos
 
@@ -20,6 +23,8 @@ Al abrir PowerShell aparece un panel con la información importante del equipo j
 - [Instalación](#instalación)
 - [Problemas frecuentes](#problemas-frecuentes)
 - [Privacidad](#privacidad)
+- [Contribuir](#contribuir)
+- [Licencia](#licencia)
 - [Créditos](#créditos)
 
 ## Vista de ejemplo
@@ -70,6 +75,7 @@ WinRice/
 ├── powershell/
 │   ├── Microsoft.PowerShell_profile.ps1   # Perfil que carga y conecta todo
 │   └── README.md
+├── LICENSE
 └── README.md
 ```
 
@@ -148,6 +154,21 @@ El panel trae las unidades `C:`, `D:` y `E:`. Edita `config.jsonc` para dejar so
 ## Privacidad
 
 Este repositorio no incluye datos personales. El panel sí muestra tu usuario, el nombre del equipo y tu IP local cuando lo ejecutas, así que revisa las capturas antes de compartirlas.
+
+## Contribuir
+
+Las mejoras son bienvenidas:
+
+- **Ideas o errores:** abre un *issue* y cuenta qué pasa o qué te gustaría cambiar.
+- **Cambios:** haz un *fork*, crea una rama y envía un *pull request*.
+
+Antes de enviar archivos o capturas, comprueba que no incluyan tu usuario, el nombre de tu equipo ni tu IP.
+
+## Licencia
+
+Este proyecto se distribuye con la [licencia MIT](LICENSE). Puedes usarlo, copiarlo, modificarlo y compartirlo, también con fines comerciales, siempre que conserves el aviso de licencia. Se ofrece sin garantía.
+
+Las herramientas mencionadas en los créditos tienen sus propias licencias.
 
 ## Créditos
 
