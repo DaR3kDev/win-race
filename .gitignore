@@ -1,0 +1,27 @@
+# Copias de seguridad
+*.bak
+*.bak[0-9]
+*.backup
+*.backup.*
+*.old
+
+# Temporales y registros
+*.tmp
+*.log
+*~
+
+# Windows
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Ajustes locales y datos privados
+.claude/settings.local.json
+.env
+.env.*
+*.local.*
