@@ -1,70 +1,189 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
 
+  // ─────────────────────────────────────────
+  // Logo
+  // ─────────────────────────────────────────
   "logo": {
     "type": "file",
     "source": "%APPDATA%/fastfetch/logo.txt",
     "color": {
-        "1": "#9B5DE5"
+      "1": "#9B5DE5"
     },
     "position": "left",
-    "padding": { "top": 1, "right": 2, "left": 1 }
+    "padding": {
+      "top": 1,
+      "right": 2,
+      "left": 1
+    }
   },
 
+  // ─────────────────────────────────────────
+  // Display
+  // ─────────────────────────────────────────
   "display": {
     "separator": "  ",
-    "key": { "width": 15 },
-    // Colores por grupo: $1 azul (software), $2 violeta (hardware), $3 turquesa (libre), $4 gris
+
+    "key": {
+      "width": 15
+    },
+
+    // Colores por grupo:
+    // $1 azul (software)
+    // $2 violeta (hardware)
+    // $3 turquesa (libre)
+    // $4 gris
     "constants": [
       "\u001b[38;2;108;140;255m",
       "\u001b[38;2;187;154;247m",
       "\u001b[38;2;115;218;202m",
       "\u001b[38;2;110;118;145m",
-      // $5: columna del borde derecho (logo 63 + caja 58)
+      // $5: columna del borde derecho
       "\u001b[121G"
     ],
+
+    // Barras de porcentaje
     "bar": {
       "width": 12,
-      "char": { "elapsed": "━", "total": "─" },
-      "border": { "left": "", "right": "" }
+      "char": {
+        "elapsed": "━",
+        "total": "─"
+      },
+      "border": {
+        "left": "",
+        "right": ""
+      }
     },
-    // Verde < 60 %, amarillo < 85 %, rojo desde ahí
-    "percent": { "type": ["num", "bar"], "width": 3, "green": 60, "yellow": 85 }
+
+    // Formato global de porcentajes
+    "percent": {
+      "type": ["num", "bar"]
+    }
   },
 
+  // ─────────────────────────────────────────
+  // Modules
+  // ─────────────────────────────────────────
   "modules": [
-    // Centra el panel respecto al logo
-    "break",
-    "break",
-    "break",
     "break",
 
+    // ───────────────────────────────────────
+    // Header
+    // ───────────────────────────────────────
     {
       "type": "title",
       "format": "{$1}󰀄  {#1}{user-name}{#}{$4} en {$2}{#1}{host-name}{#}"
     },
+
+    // ───────────────────────────────────────
+    // Software
+    // ───────────────────────────────────────
+    {
+      "type": "custom",
+      "format": "{$1}╭─ {#1}SOFTWARE{#}{$1} ─────────────────────────────────────────────╮"
+    },
+    {
+      "type": "os",
+      "key": "{$1}│ 󰖳  OS",
+      "format": "{pretty-name} {$4}{arch}{$5}{$1}│"
+    },
+    {
+      "type": "shell",
+      "key": "{$1}│ 󰞷  Shell",
+      "format": "{pretty-name} {$4}{version}{$5}{$1}│"
+    },
+    {
+      "type": "uptime",
+      "key": "{$1}│ 󰅐  Activo",
+      "format": "{days}d {hours}h {minutes}m{$5}{$1}│"
+    },
+    {
+      "type": "localip",
+      "key": "{$1}│ 󰩟  IP local",
+      "format": "{ipv4} {$4}{ifname}{$5}{$1}│"
+    },
+    {
+      "type": "custom",
+      "format": "{$1}╰────────────────────────────────────────────────────────╯"
+    },
+
+    // ───────────────────────────────────────
+    // Hardware
+    // ───────────────────────────────────────
+    {
+      "type": "custom",
+      "format": "{$2}╭─ {#1}HARDWARE{#}{$2} ─────────────────────────────────────────────╮"
+    },
+    {
+      "type": "cpu",
+      "key": "{$2}│ 󰻠  CPU",
+      "format": "{name} {$4}{cores-physical}C/{cores-logical}T · {freq-max}{$5}{$2}│"
+    },
+    {
+      "type": "gpu",
+      "key": "{$2}│ 󰢮  GPU",
+      "format": "{name} {$4}{dedicated-total}{$5}{$2}│"
+    },
+    {
+      "type": "memory",
+      "key": "{$2}│ 󰍛  RAM",
+      "percent": {
+        "type": 3,
+        "green": 60,
+        "yellow": 85
+      },
+      "format": "{percentage-bar} {percentage} {$4}{used} / {total}{$5}{$2}│"
+    },
+
+    // ───────────────────────────────────────
+    // Disks
+    // ───────────────────────────────────────
+    {
+      "type": "disk",
+      "key": "{$2}│ 󰋊  Disco C",
+      "folders": "C:\\",
+      "percent": {
+        "type": 3,
+        "green": 60,
+        "yellow": 85
+      },
+      "format": "{size-percentage-bar} {size-percentage} {$4}{size-used} / {size-total}{$5}{$2}│"
+    },
+    {
+      "type": "disk",
+      "key": "{$2}│ 󰋊  Disco D",
+      "folders": "D:\\",
+      "percent": {
+        "type": 3,
+        "green": 60,
+        "yellow": 85
+      },
+      "format": "{size-percentage-bar} {size-percentage} {$4}{size-used} / {size-total}{$5}{$2}│"
+    },
+    {
+      "type": "disk",
+      "key": "{$2}│ 󰋊  Disco E",
+      "folders": "E:\\",
+      "percent": {
+        "type": 3,
+        "green": 60,
+        "yellow": 85
+      },
+      "format": "{size-percentage-bar} {size-percentage} {$4}{size-used} / {size-total}{$5}{$2}│"
+    },
+    {
+      "type": "custom",
+      "format": "{$2}╰────────────────────────────────────────────────────────╯"
+    },
+
+    // ───────────────────────────────────────
+    // Terminal Colors
+    // ───────────────────────────────────────
     "break",
-
-    // ── Software ──
-    { "type": "custom", "format": "{$1}╭─ {#1}SOFTWARE{#}{$1} ─────────────────────────────────────────────╮" },
-    { "type": "os",       "key": "{$1}│ 󰖳  OS",       "format": "{pretty-name} {$4}{arch}{$5}{$1}│" },
-    { "type": "shell",    "key": "{$1}│ 󰞷  Shell",    "format": "{pretty-name} {$4}{version}{$5}{$1}│" },
-    { "type": "uptime",   "key": "{$1}│ 󰅐  Activo",   "format": "{days}d {hours}h {minutes}m{$5}{$1}│" },
-    { "type": "localip", "key": "{$1}│ 󰩟  IP local", "format": "{ipv4} {$4}{ifname}{$5}{$1}│" },
-    { "type": "custom", "format": "{$1}╰────────────────────────────────────────────────────────╯" },
-
-    // ── Hardware ──
-    { "type": "custom", "format": "{$2}╭─ {#1}HARDWARE{#}{$2} ─────────────────────────────────────────────╮" },
-    { "type": "cpu",    "key": "{$2}│ 󰻠  CPU",   "format": "{name} {$4}{cores-physical}C/{cores-logical}T · {freq-max}{$5}{$2}│" },
-    { "type": "gpu",    "key": "{$2}│ 󰢮  GPU",   "format": "{name} {$4}{dedicated-total}{$5}{$2}│" },
-    { "type": "memory", "key": "{$2}│ 󰍛  RAM",   "format": "{percentage-bar} {percentage} {$4}{used} / {total}{$5}{$2}│" },
-    { "type": "disk",   "key": "{$2}│ 󰋊  Disco C", "folders": "C:\\", "format": "{size-percentage-bar} {size-percentage} {$4}{size-used} / {size-total}{$5}{$2}│" },
-    { "type": "disk",   "key": "{$2}│ 󰋊  Disco D", "folders": "D:\\", "format": "{size-percentage-bar} {size-percentage} {$4}{size-used} / {size-total}{$5}{$2}│" },
-    { "type": "disk",   "key": "{$2}│ 󰋊  Disco E", "folders": "E:\\", "format": "{size-percentage-bar} {size-percentage} {$4}{size-used} / {size-total}{$5}{$2}│" },
-    { "type": "custom", "format": "{$2}╰────────────────────────────────────────────────────────╯" },
-
-
-    "break",
-    { "type": "colors", "paddingLeft": 2, "symbol": "circle" }
+    {
+      "type": "colors",
+      "paddingLeft": 2,
+      "symbol": "circle"
+    }
   ]
 }

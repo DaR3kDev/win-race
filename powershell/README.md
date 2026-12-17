@@ -4,22 +4,22 @@ Perfil que se ejecuta al abrir PowerShell 7 y une las demás piezas: panel, prom
 
 ## Qué hace
 
-| Sección | Función |
-| --- | --- |
-| Fastfetch | Muestra el panel al abrir y al limpiar la terminal |
-| Oh My Posh | Carga el tema del prompt |
-| Terminal-Icons | Añade iconos a los archivos y carpetas de `ls` |
-| PSReadLine | Sugiere comandos del historial en forma de lista |
+| Sección        | Función                                            |
+| -------------- | -------------------------------------------------- |
+| Fastfetch      | Muestra el panel al abrir y al limpiar la terminal |
+| Oh My Posh     | Carga el tema del prompt                           |
+| Terminal-Icons | Añade iconos a los archivos y carpetas de `ls`     |
+| PSReadLine     | Sugiere comandos del historial en forma de lista   |
 
 Las tres primeras secciones se omiten si falta la herramienta o el archivo del tema.
 
 ## Limpiar la terminal
 
-| Acción | Resultado |
-| --- | --- |
-| `cls` o `clear` | Limpia y vuelve a mostrar el panel |
-| `Ctrl+L` | Hace lo mismo, y descarta lo que estés escribiendo |
-| `Clear-Host` | Limpia sin mostrar el panel |
+| Acción          | Resultado                                          |
+| --------------- | -------------------------------------------------- |
+| `cls` o `clear` | Limpia y vuelve a mostrar el panel                 |
+| `Ctrl+L`        | Hace lo mismo, y descarta lo que estés escribiendo |
+| `Clear-Host`    | Limpia sin mostrar el panel                        |
 
 ## Requisitos
 

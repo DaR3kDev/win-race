@@ -79,10 +79,10 @@ WinRice/
 └── README.md
 ```
 
-| Carpeta | Para qué sirve |
-| --- | --- |
-| [`fastfetch`](fastfetch) | Diseño del panel y logo |
-| [`oh-my-posh`](oh-my-posh) | Tema del prompt |
+| Carpeta                    | Para qué sirve                  |
+| -------------------------- | ------------------------------- |
+| [`fastfetch`](fastfetch)   | Diseño del panel y logo         |
+| [`oh-my-posh`](oh-my-posh) | Tema del prompt                 |
 | [`powershell`](powershell) | Perfil que carga y conecta todo |
 
 Cada carpeta tiene su propio README con los detalles y las opciones de personalización.
@@ -144,12 +144,12 @@ El panel trae las unidades `C:`, `D:` y `E:`. Edita `config.jsonc` para dejar so
 
 ## Problemas frecuentes
 
-| Problema | Solución |
-| --- | --- |
-| Se ven cuadros en lugar de iconos | Elige una Nerd Font en Windows Terminal |
-| El borde derecho de las cajas se descuadra | Amplía la ventana a 121 columnas o más |
-| El borde se descuadra con otro logo | Ajusta la [columna del borde](fastfetch/README.md#otro-logo) |
-| Aparecen mensajes antes del panel | [Oculta los mensajes de inicio](powershell/README.md#ocultar-los-mensajes-de-inicio) |
+| Problema                                   | Solución                                                                             |
+| ------------------------------------------ | ------------------------------------------------------------------------------------ |
+| Se ven cuadros en lugar de iconos          | Elige una Nerd Font en Windows Terminal                                              |
+| El borde derecho de las cajas se descuadra | Amplía la ventana a 121 columnas o más                                               |
+| El borde se descuadra con otro logo        | Ajusta la [columna del borde](fastfetch/README.md#otro-logo)                         |
+| Aparecen mensajes antes del panel          | [Oculta los mensajes de inicio](powershell/README.md#ocultar-los-mensajes-de-inicio) |
 
 ## Privacidad
 
@@ -159,8 +159,8 @@ Este repositorio no incluye datos personales. El panel sí muestra tu usuario, e
 
 Las mejoras son bienvenidas:
 
-- **Ideas o errores:** abre un *issue* y cuenta qué pasa o qué te gustaría cambiar.
-- **Cambios:** haz un *fork*, crea una rama y envía un *pull request*.
+- **Ideas o errores:** abre un _issue_ y cuenta qué pasa o qué te gustaría cambiar.
+- **Cambios:** haz un _fork_, crea una rama y envía un _pull request_.
 
 Antes de enviar archivos o capturas, comprueba que no incluyan tu usuario, el nombre de tu equipo ni tu IP.
 
