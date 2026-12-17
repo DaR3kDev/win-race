@@ -26,10 +26,10 @@ usuario en MI-PC
 
 ## Archivos
 
-| Archivo | Contenido |
-| --- | --- |
+| Archivo        | Contenido                         |
+| -------------- | --------------------------------- |
 | `config.jsonc` | Diseño, colores y datos del panel |
-| `logo.txt` | Logo que aparece a la izquierda |
+| `logo.txt`     | Logo que aparece a la izquierda   |
 
 ## Requisitos
 
